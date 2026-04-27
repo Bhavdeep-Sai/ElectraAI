@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI, SchemaType } from "@google/generative-ai";
+import { GoogleGenerativeAI, SchemaType, Schema } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 
 // Initialize the Google Generative AI client
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     const currentMessage = messages[messages.length - 1].content;
 
     // Define the schema for structured output
-    const responseSchema = {
+    const responseSchema: Schema = {
       type: SchemaType.OBJECT,
       properties: {
         title: {

@@ -1,0 +1,47 @@
+# Version control
+.git
+.gitignore
+
+# Dependencies (installed fresh inside the container)
+node_modules
+
+# Next.js build cache (full build output is copied from builder stage)
+.next/cache
+
+# Environment files — secrets are injected via Cloud Run at runtime
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Coverage reports
+coverage
+
+# Vercel / other deployment configs
+.vercel
+
+# README and documentation (not needed in container)
+README.md
+AGENTS.md
+CLAUDE.md
