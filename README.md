@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Electra AI
 
-## Getting Started
+**Electra AI** (also known as Electra Ai) is a modern, full-stack web application designed as an AI-powered election education assistant for India. The app provides a conversational interface to help users understand the democratic process, including voting, registration, eligibility, EVMs, and NOTA.
 
-First, run the development server:
+## Features
 
+- 🤖 **AI Chat Interface**: A modern conversational UI powered by Google Gemini.
+- ⚡ **Quick Actions**: Predefined clickable queries for fast access to common questions.
+- 📚 **Election Info Cards**: Bite-sized, educational cards explaining key concepts like EVM, VVPAT, and Eligibility.
+- ❓ **FAQ Section**: A clean accordion list of frequently asked questions.
+- 🎨 **Modern Design**: Built with Tailwind CSS, utilizing clean typography, proper spacing, and SVG icons (Lucide).
+- 🚀 **Performance Optimized**: Next.js App Router with server-side API routes and lightweight components.
+
+## Tech Stack
+
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript / React
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **AI Integration**: Google Generative AI SDK (`@google/generative-ai`)
+- **Markdown Parsing**: `react-markdown` with `remark-gfm`
+
+## Setup Instructions
+
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+- A [Google Gemini API Key](https://aistudio.google.com/)
+
+### Installation
+
+1. **Clone the repository** (if applicable) or navigate to the project directory:
+   ```bash
+   cd electra-ai
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Set up Environment Variables**:
+   Create a `.env.local` file in the root directory and add your API key:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+### Running Locally
+
+Start the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment Steps
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This project is optimized for deployment on modern platforms like Vercel or Google Cloud Run.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Deploying to Google Cloud Run
 
-## Learn More
+1. **Build the container image**: You will need to add a `Dockerfile` to the root of your project containing instructions for a Node.js environment.
+2. **Push the image** to Google Container Registry (GCR) or Artifact Registry.
+3. **Deploy the service**:
+   ```bash
+   gcloud run deploy votewise-ai --image gcr.io/[PROJECT-ID]/votewise-ai --platform managed --allow-unauthenticated
+   ```
+4. **Set Environment Variables**: Ensure you configure the `GEMINI_API_KEY` securely in the Cloud Run service settings under the "Variables & Secrets" tab.
 
-To learn more about Next.js, take a look at the following resources:
+### Deploying to Vercel (Alternative)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push your code to GitHub.
+2. Import the project in Vercel.
+3. Add `GEMINI_API_KEY` to the Environment Variables section in the Vercel dashboard.
+4. Click **Deploy**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Clean Architecture
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app follows Next.js App Router conventions:
+- `app/page.tsx`: Main entry point assembling the UI.
+- `app/api/chat/route.ts`: Secure backend route talking to Gemini.
+- `components/`: Modular, reusable React components (`Header`, `ChatInterface`, etc.).
